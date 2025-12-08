@@ -493,13 +493,6 @@
             gap: 10px;
         }
 
-        .pricing-features li:before {
-            content: "✓";
-            color: #2563eb;
-            font-weight: 700;
-            flex-shrink: 0;
-        }
-
         /* Security Features */
         .security-grid {
             display: grid;
@@ -905,20 +898,10 @@
         }
 
         .methodology-list li {
-            padding: 12px 0 12px 28px;
+            padding: 12px 0;
             color: #4b5563;
             font-size: 15px;
-            position: relative;
             line-height: 1.6;
-        }
-
-        .methodology-list li:before {
-            content: "✓";
-            position: absolute;
-            left: 0;
-            color: #2563eb;
-            font-weight: 700;
-            font-size: 18px;
         }
 
         /* Final CTA */
@@ -1180,7 +1163,6 @@
     </style>
 </head>
 <body>
-    <!-- Navigation -->
     <nav>
         <div class="container">
             <div class="nav-content">
@@ -1198,7 +1180,6 @@
         </div>
     </nav>
 
-    <!-- Hero Section -->
     <section class="hero">
         <div class="container">
             <div style="font-size: 18px; font-weight: 600; color: #2563eb; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 2px;">✨ Simplify Life</div>
@@ -1209,7 +1190,6 @@
                 <a href="#how-it-works" class="btn btn-secondary">See How It Works</a>
             </div>
             
-            <!-- Inline Hero Form -->
             <div class="hero-form-container">
                 <div class="hero-form-card">
                     <h3 class="form-title">Get Your Free Sample Report</h3>
@@ -1256,7 +1236,6 @@
         </div>
     </section>
 
-    <!-- Problem Section -->
     <section class="section section-alt">
         <div class="container">
             <h2 class="section-title">The Challenge Every Dental Sales Rep Faces</h2>
@@ -1287,7 +1266,6 @@
         </div>
     </section>
 
-    <!-- Solution Section -->
     <section class="section" id="how-it-works">
         <div class="container">
             <h2 class="section-title">How It Works</h2>
@@ -1326,13 +1304,11 @@
         </div>
     </section>
 
-    <!-- Dashboards Section -->
     <section class="section section-alt">
         <div class="container">
             <h2 class="section-title">See The Impact At A Glance</h2>
             <p class="section-subtitle">Real metrics and dashboards that demonstrate the value</p>
             
-            <!-- Time Saved Dashboard -->
             <div class="dashboard-card">
                 <h3 class="dashboard-title">⏱️ Time Saved</h3>
                 <div class="comparison-grid">
@@ -1350,7 +1326,6 @@
                 </div>
             </div>
 
-            <!-- Revenue Impact Dashboard -->
             <div class="dashboard-card">
                 <h3 class="dashboard-title">💰 Revenue Impact</h3>
                 <div class="revenue-grid">
@@ -1377,7 +1352,6 @@
                 </div>
             </div>
 
-            <!-- ROI Calculator Dashboard -->
             <div class="dashboard-card">
                 <h3 class="dashboard-title">📈 ROI Calculator</h3>
                 <div class="roi-example">
@@ -1400,7 +1374,6 @@
         </div>
     </section>
 
-    <!-- Detailed Case Study -->
     <section class="section">
         <div class="container">
             <h2 class="section-title">Real Example: Midwest Multi-Location Practice</h2>
@@ -1481,7 +1454,6 @@
         </div>
     </section>
 
-    <!-- Personas Section -->
     <section class="section">
         <div class="container">
             <h2 class="section-title">Who This Platform Is Built For</h2>
@@ -1504,7 +1476,6 @@
         </div>
     </section>
 
-    <!-- Methodology Section -->
     <section class="section">
         <div class="container">
             <h2 class="section-title">Our Methodology: Grounded in Reality</h2>
@@ -1536,7 +1507,6 @@
         </div>
     </section>
 
-    <!-- Security Section -->
     <section class="section section-alt">
         <div class="container">
             <h2 class="section-title">Your Data, Your Control</h2>
@@ -1567,7 +1537,6 @@
         </div>
     </section>
 
-    <!-- Pricing Section -->
     <section class="section" id="pricing">
         <div class="container">
             <h2 class="section-title">Choose Your Plan</h2>
@@ -1673,7 +1642,6 @@
         </div>
     </section>
 
-    <!-- FAQ Section -->
     <section class="section section-alt">
         <div class="container">
             <h2 class="section-title">Frequently Asked Questions</h2>
@@ -1738,7 +1706,6 @@
         </div>
     </section>
 
-    <!-- Final CTA -->
     <section class="final-cta" id="contact">
         <div class="container">
             <h2>Ready to Transform Your Sales Process?</h2>
@@ -1750,7 +1717,6 @@
         </div>
     </section>
 
-    <!-- Contact Form Modal -->
     <div id="contactModal" class="modal-overlay" onclick="closeModalOnOutsideClick(event)">
         <div class="modal-content">
             <button class="modal-close" onclick="closeContactForm()">&times;</button>
@@ -1801,7 +1767,6 @@
         </div>
     </div>
 
-    <!-- Footer -->
     <footer>
         <div class="container">
             <p>&copy; 2025 Gaen Technologies. All rights reserved.</p>
