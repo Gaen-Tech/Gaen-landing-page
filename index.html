@@ -391,21 +391,23 @@
             margin-bottom: 32px;
         }
 
-        .pricing-features li {
-            padding: 12px 0;
-            color: #4b5563;
-            font-size: 15px;
-            border-bottom: 1px solid #f3f4f6;
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
+        .pricing-features li:before {
+    content: "✓";
+    color: #10b981;
+    font-weight: 700;
+    flex-shrink: 0;
+    font-size: 16px; /* Added: Control checkmark size */
+    margin-right: 12px; /* Added: Better spacing */
         }
 
-        .pricing-features li:before {
-            content: "✓";
-            color: #2563eb;
-            font-weight: 700;
-            flex-shrink: 0;
+        .pricing-features li {
+    padding: 12px 0;
+    color: #4b5563;
+    font-size: 15px;
+    border-bottom: 1px solid #f3f4f6;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
         }
 
         /* Security Features */
@@ -522,6 +524,16 @@
         footer p {
             margin-bottom: 8px;
         }
+        .pricing-card.popular {
+        transform: none;
+        margin-top: 20px;
+        margin-bottom: 20px;
+    }
+    
+    .pricing-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
 
         /* Responsive */
         @media (max-width: 768px) {
@@ -553,7 +565,9 @@
             .pricing-grid {
                 grid-template-columns: 1fr;
             }
+            
         }
+        
     </style>
 </head>
 <body>
@@ -771,9 +785,89 @@
     </section>
 
     <!-- Pricing Section -->
-<section id="pricing" class="py-20 bg-gradient-to-br from-white via-blue-50 to-purple-50">
-    <div class="container mx-auto px-4 max-w-6xl">
-      
+<section id="pricing" class="section" style="background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 50%, #faf5ff 100%);">
+    <div class="container">
+        
+        <!-- Section Header -->
+        <div style="text-align: center; margin-bottom: 48px;">
+            <h2 class="section-title">Territory Intelligence Packages</h2>
+            <p style="font-size: 20px; color: #4b5563; margin-bottom: 8px;">Stop wasting 60% of your visits on cold practices.</p>
+            <p style="font-size: 18px; color: #374151; font-weight: 600;">No monthly subscriptions. No annual contracts.</p>
+        </div>
+
+        <!-- Pricing Cards Grid -->
+        <div class="pricing-grid">
+            
+            <!-- Tier 1: Starter -->
+            <div class="pricing-card">
+                <h3>Territory Starter Pack</h3>
+                <div class="pricing-price">$499</div>
+                <div class="pricing-period">/ one-time</div>
+                <p style="color: #6b7280; margin-bottom: 24px; font-style: italic;">For new reps or "Test Drives"</p>
+                <ul class="pricing-features">
+                    <li>25 Practice Reports</li>
+                    <li>Specific Zip Code Coverage</li>
+                    <li>Buying Signal Scores</li>
+                    <li>Perfect for Q1 Planning</li>
+                </ul>
+                <button onclick="window.location.href='mailto:sales@gaentech.com?subject=Starter Pack Inquiry'" class="btn btn-secondary" style="width: 100%;">Start Test Drive</button>
+            </div>
+
+            <!-- Tier 2: Professional (MOST POPULAR) -->
+            <div class="pricing-card popular" style="border-color: #f97316; box-shadow: 0 8px 25px rgba(249, 115, 22, 0.15); position: relative;">
+                <div style="position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #f97316; color: white; padding: 6px 20px; border-radius: 20px; font-size: 12px; font-weight: 700; text-transform: uppercase;">
+                    Most Popular
+                </div>
+                <h3>Professional Package</h3>
+                <div class="pricing-price" style="color: #7c3aed;">$999</div>
+                <div class="pricing-period">/ one-time</div>
+                <p style="color: #6b7280; margin-bottom: 24px; font-style: italic;">For active pipeline building</p>
+                <ul class="pricing-features">
+                    <li><strong>50 Practice Reports</strong></li>
+                    <li><strong>50% Savings Per Report</strong></li>
+                    <li>Quarterly Refresh Option</li>
+                    <li>Complete Territory Coverage</li>
+                </ul>
+                <button onclick="window.location.href='mailto:sales@gaentech.com?subject=Professional Package Inquiry'" class="btn btn-primary" style="width: 100%; background: linear-gradient(135deg, #7c3aed 0%, #f97316 100%);">Get Professional Intel</button>
+                <p style="text-align: center; font-size: 14px; color: #6b7280; margin-top: 12px; font-style: italic;">✅ Pays for itself in 2 closed deals</p>
+            </div>
+
+            <!-- Tier 3: Pro -->
+            <div class="pricing-card">
+                <h3>Territory Pro Package</h3>
+                <div class="pricing-price">$1,999</div>
+                <div class="pricing-period">/ one-time</div>
+                <p style="color: #6b7280; margin-bottom: 24px; font-style: italic;">For Top 20% Performers</p>
+                <ul class="pricing-features">
+                    <li>100 Practice Reports</li>
+                    <li>Priority Research</li>
+                    <li>Competitive Alerts Included</li>
+                    <li>Lowest Cost Per Report ($20)</li>
+                </ul>
+                <button onclick="window.location.href='mailto:sales@gaentech.com?subject=Pro Package Inquiry'" class="btn btn-secondary" style="width: 100%;">Get Pro Coverage</button>
+            </div>
+        </div>
+
+        <!-- Add-Ons Section -->
+        <div style="background: #f0fdf4; border-radius: 12px; padding: 32px; border: 2px solid #bbf7d0; margin-top: 48px;">
+            <h4 style="font-size: 24px; font-weight: 700; color: #111827; margin-bottom: 20px; text-align: center;">Flexible Add-Ons (No Subscription Required)</h4>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px;">
+                <div style="text-align: center;">
+                    <p style="font-weight: 600; color: #111827; margin-bottom: 8px;">📅 Quarterly Updates</p>
+                    <p style="font-size: 18px; color: #2563eb; font-weight: 700;">$299/refresh</p>
+                </div>
+                <div style="text-align: center;">
+                    <p style="font-weight: 600; color: #111827; margin-bottom: 8px;">🔔 Competitive Alerts</p>
+                    <p style="font-size: 18px; color: #2563eb; font-weight: 700;">$99/quarter</p>
+                </div>
+                <div style="text-align: center;">
+                    <p style="font-weight: 600; color: #111827; margin-bottom: 8px;">🔍 Custom Deep Dive</p>
+                    <p style="font-size: 18px; color: #2563eb; font-weight: 700;">$149/practice</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
       <!-- Section Header -->
       <div class="text-center mb-12">
         <h2 class="text-4xl font-bold text-gray-900 mb-4">Territory Intelligence Packages</h2>
