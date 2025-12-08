@@ -1,0 +1,70 @@
+{
+    "pricingStrategy": {
+      "model": "Pay-Per-Territory",
+      "valueProposition": "No monthly subscriptions. No annual contracts. Buy territory intelligence when you need it.",
+      "roiClaim": "Tool cost is equivalent to the commission from just 2-3 closed deals."
+    },
+    "tiers": [
+      {
+        "name": "Territory Starter Pack",
+        "price": 499,
+        "billing": "One-time purchase",
+        "idealFor": "New territory reps or 'Test Drives'",
+        "features": [
+          "25 Practice Intelligence Reports",
+          "Specific Territory/Zip Code Coverage",
+          "Buying Signal Scores",
+          "Cover Q1 Priority Accounts"
+        ],
+        "cta": "Test Drive Now"
+      },
+      {
+        "name": "Professional Territory Package",
+        "price": 999,
+        "billing": "One-time purchase",
+        "isMostPopular": true,
+        "idealFor": "Established reps building pipeline",
+        "features": [
+          "50 Practice Intelligence Reports",
+          "Quarterly Refresh Option Available",
+          "50% Cost-Per-Report Savings",
+          "Complete Territory Coverage"
+        ],
+        "cta": "Get Professional Pack"
+      },
+      {
+        "name": "Territory Pro Package",
+        "price": 1999,
+        "billing": "One-time purchase",
+        "idealFor": "Top performers & small teams",
+        "features": [
+          "100 Practice Intelligence Reports",
+          "Priority Research",
+          "Competitive Alerts Included",
+          "Lowest Cost-Per-Report ($20)"
+        ],
+        "cta": "Get Pro Coverage"
+      }
+    ],
+    "addOns": [
+      {
+        "name": "Quarterly Updates",
+        "price": 299,
+        "frequency": "per quarter",
+        "description": "Refresh territory data every 90 days to combat data decay."
+      },
+      {
+        "name": "Competitive Alert Service",
+        "price": 99,
+        "frequency": "per quarter",
+        "description": "Notifications when competitors pitch your accounts."
+      },
+      {
+        "name": "Custom Research Deep Dive",
+        "price": 149,
+        "frequency": "per practice",
+        "description": "Deep-dive analysis on specific high-value accounts."
+      }
+    ]
+  }
+  
