@@ -1,1874 +1,459 @@
 <!DOCTYPE html>
-<html lang="en">
-<head><script type='text/javascript' src='https://ppl-ai-code-interpreter-files.s3.amazonaws.com/JkJSO3qRwxirnQx1OFNZICfX9Ky8-K671Us5ZrqakcPq4WxfACrR2Ymr5udSUqp-HM6Unp8uNGmDIFKHcGjRWQ-Rey2zSIIwgAORHs2e5gGBrt5hZS5gcJU8FtAeI__BbVP0fa9RNjnWLAzhX1b6ywrAMuEy0y9NmZYrJOowODQ='></script>
+<html lang="en" class="scroll-smooth">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gaen Technologies - Dental Sales Intelligence Made Simple</title>
+    <title>Akili OS | Territory Intelligence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#1A2C3D',     /* Deep Indigo */
+                            slate: '#40566C',    /* Slate Blue */
+                            light: '#FFE6E1',    /* Light Peach */
+                            accent: '#F0A08C',   /* Deep Peach */
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Roboto', 'sans-serif'],
+                        header: ['Montserrat', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'hero-gradient': 'linear-gradient(135deg, #1A2C3D 0%, #111D29 100%)',
+                        'peach-gradient': 'linear-gradient(90deg, #FFE6E1 0%, #F0A08C 100%)',
+                        'peach-gradient-hover': 'linear-gradient(90deg, #F0A08C 0%, #FFE6E1 100%)',
+                        'subtle-glow': 'radial-gradient(circle at center, rgba(240, 160, 140, 0.15) 0%, rgba(26, 44, 61, 0) 70%)'
+                    }
+                }
+            }
+        }
+    </script>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif;
-            color: #1f2937;
-            background: #ffffff;
-            line-height: 1.6;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        /* Navigation */
-        nav {
-            background: #ffffff;
-            padding: 20px 0;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .nav-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 24px;
-            font-weight: 700;
-            color: #2563eb;
-        }
-
-        .logo-icon {
-            width: 40px;
-            height: 40px;
-            background: #2563eb;
+            font-family: 'Roboto', sans-serif;
+            background-color: #1A2C3D;
             color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 8px;
-            font-weight: 700;
-        }
-
-        .tagline {
-            font-size: 14px;
-            color: #6b7280;
-            font-weight: 400;
-        }
-
-        .btn {
-            padding: 12px 28px;
-            border: none;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            display: inline-block;
-        }
-
-        .btn-primary {
-            background: #2563eb;
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background: #1d4ed8;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
-        }
-
-        .btn-secondary {
-            background: white;
-            color: #2563eb;
-            border: 2px solid #2563eb;
-        }
-
-        .btn-secondary:hover {
-            background: #eff6ff;
-        }
-
-        /* Hero Section */
-        .hero {
-            padding: 80px 0;
-            text-align: center;
-            background: #ffffff;
-        }
-
-        .hero h1 {
-            font-size: 48px;
-            font-weight: 800;
-            color: #111827;
-            margin-bottom: 20px;
-            line-height: 1.2;
-        }
-
-        .hero p {
-            font-size: 22px;
-            color: #4b5563;
-            margin-bottom: 40px;
-            max-width: 800px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .cta-group {
-            display: flex;
-            gap: 16px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        /* Section Styles */
-        .section {
-            padding: 80px 0;
-        }
-
-        .section-alt {
-            background: #f9fafb;
-        }
-
-        .section-title {
-            font-size: 36px;
-            font-weight: 700;
-            text-align: center;
-            margin-bottom: 16px;
-            color: #111827;
-        }
-
-        .section-subtitle {
-            font-size: 18px;
-            text-align: center;
-            color: #6b7280;
-            margin-bottom: 60px;
-            max-width: 700px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        /* Problem Cards */
-        .problems-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 24px;
-            margin-top: 40px;
-        }
-
-        .problem-card {
-            background: white;
-            padding: 32px;
-            border-radius: 12px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-            transition: all 0.3s ease;
-        }
-
-        .problem-card:hover {
-            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-            transform: translateY(-4px);
-        }
-
-        .problem-icon {
-            font-size: 48px;
-            margin-bottom: 16px;
-        }
-
-        .problem-card h3 {
-            font-size: 20px;
-            font-weight: 600;
-            margin-bottom: 12px;
-            color: #111827;
-        }
-
-        .problem-card p {
-            color: #6b7280;
-            font-size: 16px;
-        }
-
-        /* Solution Steps */
-        .steps-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 32px;
-            margin-top: 40px;
-        }
-
-        .step-card {
-            background: white;
-            padding: 32px;
-            border-radius: 12px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-            position: relative;
-        }
-
-        .step-number {
-            width: 48px;
-            height: 48px;
-            background: #2563eb;
-            color: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
-            font-weight: 700;
-            margin-bottom: 20px;
-        }
-
-        .step-card h3 {
-            font-size: 20px;
-            font-weight: 600;
-            margin-bottom: 12px;
-            color: #111827;
-        }
-
-        .step-card p {
-            color: #6b7280;
-            font-size: 16px;
-        }
-
-        /* Modern Steps */
-        .steps-container-modern {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 40px;
-            margin-top: 60px;
-        }
-
-        .modern-step-card {
-            background: white;
-            padding: 40px;
-            border-radius: 16px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-            transition: all 0.3s ease;
-        }
-
-        .modern-step-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 12px 28px rgba(0,0,0,0.15);
-        }
-
-        .gradient-icon {
-            width: 80px;
-            height: 80px;
-            border-radius: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 24px;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-        }
-
-        .icon-symbol {
-            font-size: 40px;
-        }
-
-        .modern-step-card h3 {
-            font-size: 22px;
-            font-weight: 700;
-            margin-bottom: 16px;
-            color: #111827;
-        }
-
-        .benefit-description {
-            color: #4b5563;
-            font-size: 15px;
-            line-height: 1.7;
-        }
-
-        /* Results Grid */
-        .results-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 32px;
-            margin-top: 40px;
-        }
-
-        .result-card {
-            background: white;
-            padding: 32px;
-            border-radius: 12px;
-            text-align: center;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-        }
-
-        .result-metric {
-            font-size: 48px;
-            font-weight: 800;
-            color: #2563eb;
-            margin-bottom: 12px;
-        }
-
-        .result-label {
-            font-size: 18px;
-            font-weight: 600;
-            color: #111827;
-            margin-bottom: 8px;
-        }
-
-        .result-context {
-            font-size: 14px;
-            color: #6b7280;
-        }
-
-        /* Case Study */
-        .case-study {
-            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-            color: white;
-            padding: 60px 40px;
-            border-radius: 16px;
-            text-align: center;
-            margin-top: 60px;
-            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.2);
-        }
-
-        .case-study-highlight {
-            font-size: 56px;
-            font-weight: 800;
-            margin-bottom: 16px;
-        }
-
-        .case-study p {
-            font-size: 20px;
-            opacity: 0.95;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        /* Personas */
-        .personas-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 24px;
-            margin-top: 40px;
-        }
-
-        .persona-card {
-            background: white;
-            padding: 32px;
-            border-radius: 12px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-            border-left: 4px solid #2563eb;
-        }
-
-        .persona-card h3 {
-            font-size: 22px;
-            font-weight: 600;
-            color: #111827;
-            margin-bottom: 12px;
-        }
-
-        .persona-card p {
-            color: #6b7280;
-            font-size: 16px;
-        }
-
-        /* Pricing */
-        .pricing-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 32px;
-            margin-top: 40px;
-        }
-
-        .pricing-card {
-            background: white;
-            padding: 40px;
-            border-radius: 12px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-            border: 2px solid #e5e7eb;
-            position: relative;
-            transition: all 0.3s ease;
-        }
-
-        .pricing-card:hover {
-            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
-            transform: translateY(-4px);
-        }
-
-        .pricing-card.popular {
-            border-color: #2563eb;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
-        }
-
-        .popular-badge {
-            position: absolute;
-            top: -12px;
-            right: 20px;
-            background: #2563eb;
-            color: white;
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 600;
-            text-transform: uppercase;
-        }
-
-        .highlight-badge {
-            position: absolute;
-            top: -12px;
-            right: 20px;
-            background: #10b981;
-            color: white;
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 600;
-            text-transform: uppercase;
-        }
-
-        .highlight-badge.premium {
-            background: #f59e0b;
-        }
-
-        .pricing-detail-box {
-            background: #f9fafb;
-            padding: 16px;
-            border-radius: 8px;
-            margin-bottom: 12px;
-            border-left: 3px solid #e5e7eb;
-        }
-
-        .pricing-detail-box.outcome {
-            background: #eff6ff;
-            border-left-color: #2563eb;
-        }
-
-        .detail-label {
-            font-size: 13px;
-            font-weight: 600;
-            color: #6b7280;
-            margin-bottom: 4px;
-        }
-
-        .detail-text {
-            font-size: 14px;
-            color: #111827;
-            line-height: 1.5;
-        }
-
-        .pricing-card h3 {
-            font-size: 24px;
-            font-weight: 600;
-            color: #111827;
-            margin-bottom: 12px;
-        }
-
-        .pricing-price {
-            font-size: 40px;
-            font-weight: 800;
-            color: #2563eb;
-            margin-bottom: 4px;
-        }
-
-        .pricing-period {
-            font-size: 14px;
-            color: #6b7280;
-            margin-bottom: 24px;
-        }
-
-        .pricing-features {
-            list-style: none;
-            margin-bottom: 32px;
-        }
-
-        .pricing-features li {
-            padding: 12px 0;
-            color: #4b5563;
-            font-size: 15px;
-            border-bottom: 1px solid #f3f4f6;
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-        }
-
-        /* Security Features */
-        .security-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 24px;
-            margin-top: 40px;
-        }
-
-        .security-card {
-            background: white;
-            padding: 24px;
-            border-radius: 12px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-            text-align: center;
-        }
-
-        .security-icon {
-            font-size: 40px;
-            margin-bottom: 12px;
-        }
-
-        .security-card h4 {
-            font-size: 18px;
-            font-weight: 600;
-            color: #111827;
-            margin-bottom: 8px;
-        }
-
-        .security-card p {
-            font-size: 14px;
-            color: #6b7280;
-        }
-
-        /* FAQ */
-        .faq-container {
-            max-width: 800px;
-            margin: 40px auto 0;
-        }
-
-        .faq-item {
-            background: white;
-            padding: 24px;
-            border-radius: 12px;
-            margin-bottom: 16px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .faq-item:hover {
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-        }
-
-        .faq-question {
-            font-size: 18px;
-            font-weight: 600;
-            color: #111827;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .faq-toggle {
-            font-size: 24px;
-            color: #2563eb;
-            transition: transform 0.3s ease;
-        }
-
-        .faq-answer {
-            color: #6b7280;
-            font-size: 16px;
-            margin-top: 12px;
-            display: none;
-        }
-
-        .faq-item.active .faq-answer {
-            display: block;
-        }
-
-        .faq-item.active .faq-toggle {
-            transform: rotate(45deg);
-        }
-
-        /* Dashboard Cards */
-        .dashboard-card {
-            background: white;
-            padding: 40px;
-            border-radius: 16px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-            margin-bottom: 32px;
-        }
-
-        .dashboard-title {
-            font-size: 28px;
-            font-weight: 700;
-            color: #111827;
-            margin-bottom: 32px;
-            text-align: center;
-        }
-
-        .comparison-grid {
-            display: grid;
-            grid-template-columns: 1fr auto 1fr;
-            gap: 24px;
-            align-items: center;
-        }
-
-        .comparison-card {
-            background: #f9fafb;
-            padding: 32px;
-            border-radius: 12px;
-            text-align: center;
-        }
-
-        .comparison-before {
-            border: 2px solid #ef4444;
-        }
-
-        .comparison-after {
-            border: 2px solid #10b981;
-        }
-
-        .comparison-label {
-            font-size: 14px;
-            font-weight: 600;
-            color: #6b7280;
-            text-transform: uppercase;
-            margin-bottom: 12px;
-        }
-
-        .comparison-value {
-            font-size: 36px;
-            font-weight: 800;
-            color: #111827;
-            margin-bottom: 12px;
-        }
-
-        .comparison-desc {
-            font-size: 14px;
-            color: #6b7280;
-        }
-
-        .comparison-arrow {
-            font-size: 48px;
-            color: #2563eb;
-            font-weight: 700;
-        }
-
-        .revenue-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 24px;
-        }
-
-        .revenue-card {
-            background: #f9fafb;
-            padding: 28px;
-            border-radius: 12px;
-            text-align: center;
-            border: 2px solid #e5e7eb;
-        }
-
-        .revenue-value {
-            font-size: 40px;
-            font-weight: 800;
-            color: #2563eb;
-            margin-bottom: 8px;
-        }
-
-        .revenue-label {
-            font-size: 16px;
-            font-weight: 600;
-            color: #111827;
-            margin-bottom: 4px;
-        }
-
-        .revenue-context {
-            font-size: 13px;
-            color: #6b7280;
-        }
-
-        .roi-example {
-            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-            padding: 40px;
-            border-radius: 12px;
-            color: white;
-        }
-
-        .roi-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 24px;
-            flex-wrap: wrap;
-            gap: 16px;
-        }
-
-        .roi-practice-type {
-            font-size: 20px;
-            font-weight: 600;
-        }
-
-        .roi-score {
-            font-size: 18px;
-        }
-
-        .score-value {
-            font-weight: 800;
-            font-size: 24px;
-        }
-
-        .roi-metrics {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 24px;
-        }
-
-        .roi-metric-label {
-            font-size: 14px;
-            opacity: 0.9;
-            margin-bottom: 8px;
-        }
-
-        .roi-metric-value {
-            font-size: 28px;
-            font-weight: 700;
-        }
-
-        /* Case Study Detailed */
-        .case-study-detailed {
-            background: white;
-            padding: 40px;
-            border-radius: 16px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-        }
-
-        .case-study-overview {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 24px;
-            margin-bottom: 32px;
-            padding-bottom: 32px;
-            border-bottom: 2px solid #e5e7eb;
-        }
-
-        .case-study-stat {
-            text-align: center;
-            padding: 20px;
-            background: #f9fafb;
-            border-radius: 12px;
-        }
-
-        .stat-label {
-            font-size: 14px;
-            color: #6b7280;
-            margin-bottom: 8px;
-            font-weight: 600;
-        }
-
-        .stat-value {
-            font-size: 32px;
-            font-weight: 800;
-            color: #2563eb;
-        }
-
-        .case-study-description {
-            font-size: 18px;
-            color: #4b5563;
-            line-height: 1.7;
-            margin-bottom: 40px;
-        }
-
-        .problems-solutions-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 32px;
-            margin-bottom: 40px;
-        }
-
-        .problems-column h3,
-        .solution-column h3 {
-            font-size: 22px;
-            font-weight: 700;
-            color: #111827;
-            margin-bottom: 20px;
-        }
-
-        .problem-item {
-            background: #fef2f2;
-            padding: 20px;
-            border-radius: 8px;
-            margin-bottom: 16px;
-            border-left: 4px solid #ef4444;
-        }
-
-        .problem-item-title {
-            font-size: 16px;
-            font-weight: 600;
-            color: #991b1b;
-            margin-bottom: 8px;
-        }
-
-        .problem-item-desc {
-            font-size: 14px;
-            color: #6b7280;
-        }
-
-        .solution-state {
-            background: #f0fdf4;
-            padding: 20px;
-            border-radius: 8px;
-            border-left: 4px solid #10b981;
-        }
-
-        .state-label {
-            font-size: 14px;
-            font-weight: 600;
-            color: #065f46;
-            margin-bottom: 8px;
-            text-transform: uppercase;
-        }
-
-        .state-desc {
-            font-size: 14px;
-            color: #4b5563;
-        }
-
-        .solution-arrow {
-            font-size: 32px;
-            color: #2563eb;
-            text-align: center;
-            margin: 16px 0;
-        }
-
-        .roi-breakdown-section h3 {
-            font-size: 22px;
-            font-weight: 700;
-            color: #111827;
-            margin-bottom: 24px;
-            text-align: center;
-        }
-
-        .roi-breakdown-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 24px;
-        }
-
-        .roi-breakdown-item {
-            background: #eff6ff;
-            padding: 24px;
-            border-radius: 12px;
-            border: 2px solid #2563eb;
-        }
-
-        .roi-category {
-            font-size: 18px;
-            font-weight: 700;
-            color: #1e40af;
-            margin-bottom: 12px;
-        }
-
-        .roi-description {
-            font-size: 14px;
-            color: #4b5563;
-            margin-bottom: 16px;
-            line-height: 1.6;
-        }
-
-        .roi-impact {
-            font-size: 24px;
-            font-weight: 800;
-            color: #2563eb;
-        }
-
-        /* Methodology Section */
-        .methodology-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 32px;
-            margin-top: 40px;
-        }
-
-        .methodology-column {
-            background: white;
-            padding: 32px;
-            border-radius: 12px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-        }
-
-        .methodology-column h3 {
-            font-size: 22px;
-            font-weight: 700;
-            color: #111827;
-            margin-bottom: 20px;
-            padding-bottom: 16px;
-            border-bottom: 2px solid #2563eb;
-        }
-
-        .methodology-list {
-            list-style: none;
-            padding: 0;
-        }
-
-        .methodology-list li {
-            padding: 12px 0;
-            color: #4b5563;
-            font-size: 15px;
-            line-height: 1.6;
-        }
-
-        /* Final CTA */
-        .final-cta {
-            text-align: center;
-            padding: 80px 20px;
-            background: #f9fafb;
-        }
-
-        .final-cta h2 {
-            font-size: 42px;
-            font-weight: 700;
-            color: #111827;
-            margin-bottom: 20px;
-        }
-
-        .final-cta p {
-            font-size: 20px;
-            color: #6b7280;
-            margin-bottom: 40px;
-        }
-
-        /* Footer */
-        footer {
-            background: #111827;
-            color: #9ca3af;
-            padding: 40px 0;
-            text-align: center;
-        }
-
-        footer p {
-            margin-bottom: 8px;
-        }
-
-        /* Contact Form Styles */
-        .hero-form-container {
-            max-width: 900px;
-            margin: 60px auto 0;
-        }
-
-        .hero-form-card {
-            background: white;
-            padding: 40px;
-            border-radius: 16px;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
-            border: 2px solid #2563eb;
-        }
-
-        .form-title {
-            font-size: 28px;
-            font-weight: 700;
-            color: #111827;
-            margin-bottom: 8px;
-            text-align: center;
-        }
-
-        .form-subtitle {
-            font-size: 16px;
-            color: #6b7280;
-            margin-bottom: 32px;
-            text-align: center;
-        }
-
-        .contact-form {
-            width: 100%;
-        }
-
-        .form-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
-            margin-bottom: 16px;
-        }
-
-        .form-group {
-            width: 100%;
-        }
-
-        .form-input {
-            width: 100%;
-            padding: 14px 16px;
-            border: 2px solid #e5e7eb;
-            border-radius: 8px;
-            font-size: 15px;
-            transition: all 0.3s ease;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif;
-        }
-
-        .form-input:focus {
-            outline: none;
-            border-color: #2563eb;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
-        }
-
-        select.form-input {
-            appearance: none;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%234b5563' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-            background-repeat: no-repeat;
-            background-position: right 12px center;
-            padding-right: 40px;
-        }
-
-        /* Modal Styles */
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.6);
-            z-index: 1000;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-
-        .modal-overlay.active {
-            display: flex;
-        }
-
-        .modal-content {
-            background: white;
-            padding: 40px;
-            border-radius: 16px;
-            max-width: 700px;
-            width: 100%;
-            max-height: 90vh;
-            overflow-y: auto;
-            position: relative;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-        }
-
-        .modal-close {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            background: #f3f4f6;
-            border: none;
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            font-size: 24px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.3s ease;
-        }
-
-        .modal-close:hover {
-            background: #e5e7eb;
-        }
-
-        .success-message {
-            display: none;
-            background: #ecfdf5;
-            border: 2px solid #10b981;
-            color: #065f46;
-            padding: 20px;
-            border-radius: 12px;
-            margin-top: 20px;
-            text-align: center;
-        }
-
-        .success-message.active {
-            display: block;
-        }
-
-        .success-message h4 {
-            font-size: 20px;
-            font-weight: 700;
-            margin-bottom: 8px;
-            color: #065f46;
-        }
-
-        .success-message p {
-            font-size: 15px;
-            color: #047857;
-            margin: 0;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 36px;
-            }
-
-            .hero p {
-                font-size: 18px;
-            }
-
-            .section-title {
-                font-size: 28px;
-            }
-
-            .cta-group {
-                flex-direction: column;
-            }
-
-            .btn {
-                width: 100%;
-            }
-
-            .nav-content {
-                flex-direction: column;
-                gap: 16px;
-            }
-
-            .pricing-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .comparison-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .comparison-arrow {
-                transform: rotate(90deg);
-            }
-
-            .dashboard-card {
-                padding: 24px;
-            }
-
-            .revenue-value {
-                font-size: 32px;
-            }
-
-            .roi-header {
-                flex-direction: column;
-                text-align: center;
-            }
-
-            .problems-solutions-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .methodology-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .form-row {
-                grid-template-columns: 1fr;
-            }
-
-            .hero-form-card {
-                padding: 24px;
-            }
-
-            .modal-content {
-                padding: 24px;
-            }
-
-            .steps-container-modern {
-                grid-template-columns: 1fr;
-            }
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+        }
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: opacity, visibility;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+        .text-gradient {
+            background: linear-gradient(90deg, #FFE6E1, #F0A08C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glass-panel-light {
+            background: rgba(26, 44, 61, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(26, 44, 61, 0.1);
         }
     </style>
 </head>
-<body>
-    <nav>
-        <div class="container">
-            <div class="nav-content">
-                <div>
-                    <div class="logo">
-                        <div class="logo-icon">GT</div>
-                        <div>
-                            <div>Gaen Technologies</div>
-                            <div class="tagline">Dental Sales Intelligence Made Simple</div>
-                        </div>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-[#1A2C3D]/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo Construction -->
+                <div class="flex-shrink-0 flex items-center gap-3 cursor-pointer">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M10 32L20 6L30 32" stroke="#F0A08C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M13 24H27" stroke="#F0A08C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M6 32C6 32 12 28 20 28C28 28 34 32 34 32" stroke="#40566C" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                    <span class="font-header font-bold text-2xl tracking-tight text-white">Akili OS</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#market" class="hover:text-brand-accent transition-colors px-3 py-2 rounded-md text-sm font-medium">Market Reality</a>
+                        <a href="#how-it-works" class="hover:text-brand-accent transition-colors px-3 py-2 rounded-md text-sm font-medium">How It Works</a>
+                        <a href="#pricing" class="hover:text-brand-accent transition-colors px-3 py-2 rounded-md text-sm font-medium">Pricing</a>
                     </div>
                 </div>
-                <a href="#pricing" class="btn btn-primary">Get Started</a>
+                <div>
+                    <a href="#pricing" class="bg-peach-gradient hover:bg-peach-gradient-hover text-brand-dark font-bold py-2 px-6 rounded-full transition-all duration-300 shadow-lg hover:shadow-brand-accent/20">
+                        Get Started
+                    </a>
+                </div>
             </div>
         </div>
     </nav>
 
-    <section class="hero">
-        <div class="container">
-            <div style="font-size: 18px; font-weight: 600; color: #2563eb; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 2px;">✨ Simplify Life</div>
-            <h1>Transform Dental Practice Research Into<br>Revenue-Generating Intelligence</h1>
-            <p>Turn any practice website into source-linked, ROI-backed intelligence reports in under 60 seconds</p>
-            <div class="cta-group">
-                <button onclick="openContactForm()" class="btn btn-primary">Get Free Sample Report</button>
-                <a href="#how-it-works" class="btn btn-secondary">See How It Works</a>
+    <!-- Hero Section -->
+    <div class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <!-- Background Glow -->
+        <div class="absolute inset-0 bg-subtle-glow pointer-events-none"></div>
+        
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10 fade-in-section">
+            <div class="inline-block mb-6 px-4 py-1 rounded-full border border-brand-accent/30 bg-brand-accent/10">
+                <span class="text-brand-accent text-sm font-medium tracking-wide uppercase">Stop Guessing. Start Commanding.</span>
             </div>
             
-            <div class="hero-form-container">
-                <div class="hero-form-card">
-                    <h3 class="form-title">Get Your Free Sample Report</h3>
-                    <p class="form-subtitle">See the quality firsthand - analyze any practice for free</p>
-                    <form id="heroContactForm" action="https://formspree.io/f/xwpklnwl" method="POST" class="contact-form">
-                        <div class="form-row">
-                            <div class="form-group">
-                                <input type="text" name="full_name" placeholder="Your Name" required class="form-input">
-                            </div>
-                            <div class="form-group">
-                                <input type="email" name="email" placeholder="Email Address" required class="form-input">
-                            </div>
-                        </div>
-                        <div class="form-row">
-                            <div class="form-group">
-                                <input type="text" name="practice_name" placeholder="Practice/Company to Analyze" required class="form-input">
-                            </div>
-                            <div class="form-group">
-                                <input type="url" name="practice_url" placeholder="Practice Website URL" required class="form-input">
-                            </div>
-                        </div>
-                        <div class="form-row">
-                            <div class="form-group">
-                                <input type="tel" name="phone" placeholder="Phone Number (Optional)" class="form-input">
-                            </div>
-                            <div class="form-group">
-                                <select name="product_type" required class="form-input">
-                                    <option value="">What do you sell?</option>
-                                    <option value="CBCT/Imaging Equipment">CBCT/Imaging Equipment</option>
-                                    <option value="CAD/CAM Systems">CAD/CAM Systems</option>
-                                    <option value="Dental Lasers">Dental Lasers</option>
-                                    <option value="Implants & Components">Implants &amp; Components</option>
-                                    <option value="Practice Management Software">Practice Management Software</option>
-                                    <option value="Other Equipment/Services">Other Equipment/Services</option>
-                                </select>
-                            </div>
-                        </div>
-                        <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 18px; padding: 16px;">Get My Free Sample Report</button>
-                        <input type="hidden" name="_subject" value="New Free Sample Report Request">
-                        <input type="hidden" name="_cc" value="info@gaentechnologies.com">
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section section-alt">
-        <div class="container">
-            <h2 class="section-title">The Challenge Every Dental Sales Rep Faces</h2>
-            <p class="section-subtitle">Manual research is killing your productivity and limiting your deal flow</p>
+            <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight mb-8 leading-tight">
+                The U.S. Dental Market is a <br>
+                <span class="text-gradient">$175 Billion Battlefield.</span>
+            </h1>
             
-            <div class="problems-grid">
-                <div class="problem-card">
-                    <div class="problem-icon">⏰</div>
-                    <h3>20+ Hours Weekly Research</h3>
-                    <p>Spending valuable time manually researching practices and competitors</p>
-                </div>
-                <div class="problem-card">
-                    <div class="problem-icon">💬</div>
-                    <h3>Generic Pitches</h3>
-                    <p>One-size-fits-all approaches that don't address specific practice needs</p>
-                </div>
-                <div class="problem-card">
-                    <div class="problem-icon">📉</div>
-                    <h3>No ROI Proof</h3>
-                    <p>Losing deals because you can't demonstrate value upfront</p>
-                </div>
-                <div class="problem-card">
-                    <div class="problem-icon">❓</div>
-                    <h3>Missing Intelligence</h3>
-                    <p>Don't know what equipment or systems practices already have</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section" id="how-it-works">
-        <div class="container">
-            <h2 class="section-title">How It Works</h2>
-            <p class="section-subtitle">From practice URL to actionable intelligence in 4 simple steps</p>
+            <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-300 font-light leading-relaxed">
+                You are the CEO of your territory. Akili OS grants you the clarity to command it. 
+                No subscriptions. No fluff. Just the intelligence you need to find the practices ready to buy <span class="italic text-white font-medium">now</span>.
+            </p>
             
-            <div class="steps-container-modern">
-                <div class="modern-step-card">
-                    <div class="gradient-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
-                        <span class="icon-symbol">🌐</span>
-                    </div>
-                    <h3>Submit Practice URLs</h3>
-                    <p class="benefit-description">Send us your target practice websites and watch us do the heavy lifting. No more hours of manual research, competitive analysis, or guessing about practice capabilities. Just submit the URL and let our AI handle the detective work while you focus on what you do best - selling.</p>
-                </div>
-                <div class="modern-step-card">
-                    <div class="gradient-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
-                        <span class="icon-symbol">🤖</span>
-                    </div>
-                    <h3>AI-Powered Deep Analysis</h3>
-                    <p class="benefit-description">Our AI examines every public signal - website content, doctor credentials, patient reviews, equipment mentions, competitive positioning, and hidden opportunities. In under 60 seconds, you get insights that would take hours to research manually, all with verifiable source links.</p>
-                </div>
-                <div class="modern-step-card">
-                    <div class="gradient-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
-                        <span class="icon-symbol">📋</span>
-                    </div>
-                    <h3>Receive Actionable Intelligence</h3>
-                    <p class="benefit-description">Get comprehensive PDFs with opportunity scores (0-100), estimated ROI calculations ($50K-$500K+), specific pain points, competitive gaps, and personalized talking points tailored to YOUR product. Every claim is backed by verifiable sources for instant credibility.</p>
-                </div>
-                <div class="modern-step-card">
-                    <div class="gradient-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
-                        <span class="icon-symbol">💰</span>
-                    </div>
-                    <h3>Convert More Deals Faster</h3>
-                    <p class="benefit-description">Use data-backed insights to personalize your outreach from day one. No more generic pitches or cold calls. Start every conversation with specific intelligence about their practice, creating instant credibility and 3x higher meeting booking rates.</p>
-                </div>
+            <div class="mt-10 flex justify-center gap-4">
+                <a href="#pricing" class="transform hover:-translate-y-1 transition-transform duration-300 bg-peach-gradient text-brand-dark font-bold text-lg px-8 py-4 rounded-full shadow-lg shadow-brand-accent/20">
+                    Get Your Free 3-Practice Analysis
+                </a>
             </div>
-        </div>
-    </section>
-
-    <section class="section section-alt">
-        <div class="container">
-            <h2 class="section-title">See The Impact At A Glance</h2>
-            <p class="section-subtitle">Real metrics and dashboards that demonstrate the value</p>
             
-            <div class="dashboard-card">
-                <h3 class="dashboard-title">⏱️ Time Saved</h3>
-                <div class="comparison-grid">
-                    <div class="comparison-card comparison-before">
-                        <div class="comparison-label">Manual Research</div>
-                        <div class="comparison-value">20+ hours/week</div>
-                        <div class="comparison-desc">Endless googling, website analysis, competitor research</div>
-                    </div>
-                    <div class="comparison-arrow">→</div>
-                    <div class="comparison-card comparison-after">
-                        <div class="comparison-label">Gaen Intelligence</div>
-                        <div class="comparison-value">&lt;60 seconds</div>
-                        <div class="comparison-desc">AI-powered analysis with source-linked insights</div>
-                    </div>
+            <!-- Trust Indicators -->
+            <div class="mt-16 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-center items-center gap-8 text-gray-400 text-sm">
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-check-circle text-brand-accent"></i> 177,000+ Practices Mapped
                 </div>
-            </div>
-
-            <div class="dashboard-card">
-                <h3 class="dashboard-title">💰 Revenue Impact</h3>
-                <div class="revenue-grid">
-                    <div class="revenue-card">
-                        <div class="revenue-value">$50K-$500K</div>
-                        <div class="revenue-label">Average Deal Size</div>
-                        <div class="revenue-context">Dental equipment sales</div>
-                    </div>
-                    <div class="revenue-card">
-                        <div class="revenue-value">+3x</div>
-                        <div class="revenue-label">Meeting Booking Rate</div>
-                        <div class="revenue-context">Through personalization</div>
-                    </div>
-                    <div class="revenue-card">
-                        <div class="revenue-value">25-35%</div>
-                        <div class="revenue-label">Win Rate Increase</div>
-                        <div class="revenue-context">Data-backed pitches</div>
-                    </div>
-                    <div class="revenue-card">
-                        <div class="revenue-value">4-6 months</div>
-                        <div class="revenue-label">Sales Cycle</div>
-                        <div class="revenue-context">Down from 6-8 months</div>
-                    </div>
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-check-circle text-brand-accent"></i> 24-Hour Turnaround
                 </div>
-            </div>
-
-            <div class="dashboard-card">
-                <h3 class="dashboard-title">📈 ROI Calculator</h3>
-                <div class="roi-example">
-                    <div class="roi-header">
-                        <div class="roi-practice-type">Multi-location Implant Practice</div>
-                        <div class="roi-score">Opportunity Score: <span class="score-value">80/100</span></div>
-                    </div>
-                    <div class="roi-metrics">
-                        <div class="roi-metric">
-                            <div class="roi-metric-label">Estimated ROI</div>
-                            <div class="roi-metric-value">$100K-$180K annually</div>
-                        </div>
-                        <div class="roi-metric">
-                            <div class="roi-metric-label">Time Savings</div>
-                            <div class="roi-metric-value">20+ hours/week reclaimed</div>
-                        </div>
-                    </div>
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-check-circle text-brand-accent"></i> No Contracts
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section">
-        <div class="container">
-            <h2 class="section-title">Real Example: Midwest Multi-Location Practice</h2>
-            <p class="section-subtitle">How our intelligence revealed a $100K-$180K opportunity</p>
-            
-            <div class="case-study-detailed">
-                <div class="case-study-overview">
-                    <div class="case-study-stat">
-                        <div class="stat-label">Opportunity Score</div>
-                        <div class="stat-value">80/100</div>
-                    </div>
-                    <div class="case-study-stat">
-                        <div class="stat-label">Estimated ROI</div>
-                        <div class="stat-value">$100K-$180K</div>
-                    </div>
-                    <div class="case-study-stat">
-                        <div class="stat-label">Time Saved</div>
-                        <div class="stat-value">20+ hrs/week</div>
-                    </div>
-                </div>
-                
-                <div class="case-study-description">
-                    <p>A Midwest multi-location practice claims 'latest technology' but lacks CBCT or guided surgery systems. Our report revealed the credibility gap, missing infrastructure, and quantified the revenue opportunity from adopting guided implant surgery—complete with competitive intelligence and ROI breakdowns.</p>
-                </div>
-
-                <div class="problems-solutions-grid">
-                    <div class="problems-column">
-                        <h3>Problems Identified</h3>
-                        <div class="problem-item">
-                            <div class="problem-item-title">Credibility Gap</div>
-                            <div class="problem-item-desc">'Latest technology' claims without naming specific systems weakens trust and conversion</div>
-                        </div>
-                        <div class="problem-item">
-                            <div class="problem-item-title">Missing Infrastructure</div>
-                            <div class="problem-item-desc">No explicit CBCT or guided surgery stack listed in public materials</div>
-                        </div>
-                        <div class="problem-item">
-                            <div class="problem-item-title">Proof Vacuum</div>
-                            <div class="problem-item-desc">No before/after gallery to demonstrate actual outcomes to potential patients</div>
-                        </div>
-                    </div>
-                    
-                    <div class="solution-column">
-                        <h3>Solution Details</h3>
-                        <div class="solution-state">
-                            <div class="state-label">Current State</div>
-                            <div class="state-desc">Public signals suggest freehand implant placement with no explicit CBCT or guided surgery mention</div>
-                        </div>
-                        <div class="solution-arrow">↓</div>
-                        <div class="solution-state">
-                            <div class="state-label">Future State</div>
-                            <div class="state-desc">Adopt CBCT + guided surgery kits with digital planning workflow to elevate precision, reduce complications, and market 'safer, more predictable' implants</div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="roi-breakdown-section">
-                    <h3>ROI Breakdown</h3>
-                    <div class="roi-breakdown-grid">
-                        <div class="roi-breakdown-item">
-                            <div class="roi-category">Additional Implant Cases</div>
-                            <div class="roi-description">2-3 additional cases per month from enhanced marketing and patient confidence</div>
-                            <div class="roi-impact">$60K-$144K annually</div>
-                        </div>
-                        <div class="roi-breakdown-item">
-                            <div class="roi-category">Operational Efficiency</div>
-                            <div class="roi-description">0.5-1 hour saved per case across 30-40 annual procedures</div>
-                            <div class="roi-impact">$10K-$20K annually</div>
-                        </div>
-                        <div class="roi-breakdown-item">
-                            <div class="roi-category">Complex Case Capability</div>
-                            <div class="roi-description">5-10 higher-value cases per year previously referred to specialists</div>
-                            <div class="roi-impact">$15K-$25K annually</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section">
-        <div class="container">
-            <h2 class="section-title">Who This Platform Is Built For</h2>
-            <p class="section-subtitle">Trusted by dental sales professionals who value their time</p>
-            
-            <div class="personas-grid">
-                <div class="persona-card">
-                    <h3>Equipment Sales Reps</h3>
-                    <p>Selling dental equipment (lasers, CBCT, CAD/CAM) and need better qualification</p>
-                </div>
-                <div class="persona-card">
-                    <h3>Territory Managers</h3>
-                    <p>Managing multiple reps and need scalable research solutions</p>
-                </div>
-                <div class="persona-card">
-                    <h3>Consultants</h3>
-                    <p>Delivering practice analysis with data-backed recommendations</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section">
-        <div class="container">
-            <h2 class="section-title">Our Methodology: Grounded in Reality</h2>
-            <p class="section-subtitle">Public Signal Analysis</p>
-            
-            <div class="methodology-grid">
-                <div class="methodology-column">
-                    <h3>What We Analyze</h3>
-                    <ul class="methodology-list">
-                        <li>Practice website content and positioning</li>
-                        <li>Doctor credentials and specializations</li>
-                        <li>Patient-facing marketing materials</li>
-                        <li>Before/after galleries and case studies</li>
-                        <li>Stated services and technology claims</li>
-                    </ul>
-                </div>
-                <div class="methodology-column">
-                    <h3>What You Get</h3>
-                    <ul class="methodology-list">
-                        <li>Direct quotes and source links</li>
-                        <li>Screenshots of key evidence</li>
-                        <li>ROI models with clear assumptions</li>
-                        <li>Anonymized for confidentiality</li>
-                        <li>Actionable executive summaries</li>
-                        <li>Everything needed for meaningful conversations</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section section-alt">
-        <div class="container">
-            <h2 class="section-title">Your Data, Your Control</h2>
-            <p class="section-subtitle">Enterprise-grade security and transparency built in</p>
-            
-            <div class="security-grid">
-                <div class="security-card">
-                    <div class="security-icon">🔒</div>
-                    <h4>Encrypted &amp; Protected</h4>
-                    <p>Your data stays encrypted in our secure enterprise environment</p>
-                </div>
-                <div class="security-card">
-                    <div class="security-icon">🚫</div>
-                    <h4>Never Shared or Sold</h4>
-                    <p>We never use your data for training or share it with competitors</p>
-                </div>
-                <div class="security-card">
-                    <div class="security-icon">👤</div>
-                    <h4>You Own Your Data</h4>
-                    <p>Full control over leads and reports. Export, delete, or archive anytime</p>
-                </div>
-                <div class="security-card">
-                    <div class="security-icon">✅</div>
-                    <h4>Source Verification</h4>
-                    <p>Every insight backed by verifiable sources for instant credibility</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section" id="pricing">
-        <div class="container">
-            <h2 class="section-title">Choose Your Plan</h2>
-            <p class="section-subtitle">Flexible options to match your sales process and volume</p>
-            
-            <div class="pricing-grid">
-                <div class="pricing-card">
-                    <div class="highlight-badge">Risk-Free Trial</div>
-                    <h3>Single Report</h3>
-                    <div class="pricing-price">$49</div>
-                    <div class="pricing-period">includes 1 FREE report</div>
-                    
-                    <div class="pricing-detail-box">
-                        <div class="detail-label">👤 Who it's for</div>
-                        <div class="detail-text">Testing the waters with specific prospects</div>
-                    </div>
-                    
-                    <div class="pricing-detail-box">
-                        <div class="detail-label">💡 Why it works</div>
-                        <div class="detail-text">Risk-free way to see quality before committing</div>
-                    </div>
-                    
-                    <div class="pricing-detail-box outcome">
-                        <div class="detail-label">🎯 Outcome</div>
-                        <div class="detail-text">Land your first meeting with data-backed insights</div>
-                    </div>
-                    
-                    <ul class="pricing-features">
-                        <li>1 comprehensive report + 1 FREE bonus</li>
-                        <li>Full ROI analysis included</li>
-                        <li>Source-linked insights</li>
-                        <li>PDF delivered in 60 seconds</li>
-                        <li>No commitment required</li>
-                    </ul>
-                    <button onclick="openContactForm()" class="btn btn-secondary" style="width: 100%;">Get Report + Free Bonus</button>
-                </div>
-                
-                <div class="pricing-card popular">
-                    <div class="popular-badge">Most Popular</div>
-                    <h3>Monthly Subscription</h3>
-                    <div class="pricing-price">$297</div>
-                    <div class="pricing-period">per month for 10 leads</div>
-                    
-                    <div class="pricing-detail-box">
-                        <div class="detail-label">👤 Who it's for</div>
-                        <div class="detail-text">Active sales reps needing consistent flow</div>
-                    </div>
-                    
-                    <div class="pricing-detail-box">
-                        <div class="detail-label">💡 Why it works</div>
-                        <div class="detail-text">Steady pipeline of qualified prospects</div>
-                    </div>
-                    
-                    <div class="pricing-detail-box outcome">
-                        <div class="detail-label">🎯 Outcome</div>
-                        <div class="detail-text">3x your meeting booking rate consistently</div>
-                    </div>
-                    
-                    <ul class="pricing-features">
-                        <li>10 qualified leads monthly</li>
-                        <li>Ongoing intelligence flow</li>
-                        <li>Priority support included</li>
-                        <li>Perfect for active reps</li>
-                        <li>Cancel anytime</li>
-                    </ul>
-                    <button onclick="openContactForm()" class="btn btn-primary" style="width: 100%;">Start Monthly Flow</button>
-                </div>
-                
-                <div class="pricing-card">
-                    <div class="highlight-badge premium">Premium Choice</div>
-                    <h3>14-Day Pilot Program</h3>
-                    <div class="pricing-price">$2,500</div>
-                    <div class="pricing-period">one-time comprehensive pilot</div>
-                    
-                    <div class="pricing-detail-box">
-                        <div class="detail-label">👤 Who it's for</div>
-                        <div class="detail-text">Territory managers proving ROI to leadership</div>
-                    </div>
-                    
-                    <div class="pricing-detail-box">
-                        <div class="detail-label">💡 Why it works</div>
-                        <div class="detail-text">Comprehensive territory analysis shows measurable impact</div>
-                    </div>
-                    
-                    <div class="pricing-detail-box outcome">
-                        <div class="detail-label">🎯 Outcome</div>
-                        <div class="detail-text">Prove value, secure budget, scale across team</div>
-                    </div>
-                    
-                    <ul class="pricing-features">
-                        <li>20 custom practice reports</li>
-                        <li>Detailed practice intelligence for your territory</li>
-                        <li>Executive summaries for leadership</li>
-                        <li>ROI mathematics with clear projections</li>
-                        <li>Source links for verification</li>
-                        <li>Territory-wide analysis included</li>
-                        <li>Dedicated support throughout</li>
-                        <li>Full methodology training</li>
-                    </ul>
-                    <button onclick="openContactForm()" class="btn btn-secondary" style="width: 100%;">Start Pilot Program</button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section section-alt">
-        <div class="container">
-            <h2 class="section-title">Frequently Asked Questions</h2>
-            <p class="section-subtitle">Everything you need to know about our platform</p>
-            
-            <div class="faq-container">
-                <div class="faq-item" onclick="toggleFAQ(this)">
-                    <div class="faq-question">
-                        <span>Who is this platform designed for?</span>
-                        <span class="faq-toggle">+</span>
-                    </div>
-                    <div class="faq-answer">
-                        Independent dental equipment sales reps, territory managers, dental lab owners, and consultants who need fast, actionable intelligence to close more deals.
-                    </div>
-                </div>
-                <div class="faq-item" onclick="toggleFAQ(this)">
-                    <div class="faq-question">
-                        <span>How accurate is the information?</span>
-                        <span class="faq-toggle">+</span>
-                    </div>
-                    <div class="faq-answer">
-                        We use publicly available data from practice websites, reviews, and online presence. Every claim is backed by verifiable sources you can check yourself.
-                    </div>
-                </div>
-                <div class="faq-item" onclick="toggleFAQ(this)">
-                    <div class="faq-question">
-                        <span>What's included in the 14-Day Pilot Program?</span>
-                        <span class="faq-toggle">+</span>
-                    </div>
-                    <div class="faq-answer">
-                        20 custom practice reports for your territory, executive summaries for quick scanning, ROI mathematics, source verification, dedicated support, and territory-wide analysis.
-                    </div>
-                </div>
-                <div class="faq-item" onclick="toggleFAQ(this)">
-                    <div class="faq-question">
-                        <span>Can I customize the reports?</span>
-                        <span class="faq-toggle">+</span>
-                    </div>
-                    <div class="faq-answer">
-                        Yes! You receive editable PDF reports that you can customize with your branding and additional notes. The data is yours to use however you need.
-                    </div>
-                </div>
-                <div class="faq-item" onclick="toggleFAQ(this)">
-                    <div class="faq-question">
-                        <span>Do you offer a free trial?</span>
-                        <span class="faq-toggle">+</span>
-                    </div>
-                    <div class="faq-answer">
-                        Absolutely! Request a free sample report for one of your toughest prospects. See the quality firsthand before making any commitment.
-                    </div>
-                </div>
-                <div class="faq-item" onclick="toggleFAQ(this)">
-                    <div class="faq-question">
-                        <span>How quickly will I receive results?</span>
-                        <span class="faq-toggle">+</span>
-                    </div>
-                    <div class="faq-answer">
-                        Single reports: 60 seconds. Pilot programs (20 reports): 24-48 hours. We prioritize speed without sacrificing quality.
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="final-cta" id="contact">
-        <div class="container">
-            <h2>Ready to Transform Your Sales Process?</h2>
-            <p>Request a free sample report and see the difference intelligence makes</p>
-            <div class="cta-group">
-                <button onclick="openContactForm()" class="btn btn-primary">Get Free Sample Report</button>
-                <a href="mailto:info@gaentechnologies.com" class="btn btn-secondary">Schedule a Demo</a>
-            </div>
-        </div>
-    </section>
-
-    <div id="contactModal" class="modal-overlay" onclick="closeModalOnOutsideClick(event)">
-        <div class="modal-content">
-            <button class="modal-close" onclick="closeContactForm()">&times;</button>
-            <h3 class="form-title">Get Your Free Sample Report</h3>
-            <p class="form-subtitle">See the quality firsthand - analyze any practice for free</p>
-            <form id="modalContactForm" action="https://formspree.io/f/xwpklnwl" method="POST" class="contact-form" onsubmit="handleFormSubmit(event)">
-                <div class="form-row">
-                    <div class="form-group">
-                        <input type="text" name="full_name" placeholder="Your Name" required class="form-input">
-                    </div>
-                    <div class="form-group">
-                        <input type="email" name="email" placeholder="Email Address" required class="form-input">
-                    </div>
-                </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <input type="text" name="practice_name" placeholder="Practice/Company to Analyze" required class="form-input">
-                    </div>
-                    <div class="form-group">
-                        <input type="url" name="practice_url" placeholder="https://abcdental.com" required class="form-input">
-                    </div>
-                </div>
-                <div class="form-row">
-                    <div class="form-group">
-                        <input type="tel" name="phone" placeholder="Phone Number (Optional)" class="form-input">
-                    </div>
-                    <div class="form-group">
-                        <select name="product_type" required class="form-input">
-                            <option value="">What do you sell?</option>
-                            <option value="CBCT/Imaging Equipment">CBCT/Imaging Equipment</option>
-                            <option value="CAD/CAM Systems">CAD/CAM Systems</option>
-                            <option value="Dental Lasers">Dental Lasers</option>
-                            <option value="Implants & Components">Implants &amp; Components</option>
-                            <option value="Practice Management Software">Practice Management Software</option>
-                            <option value="Other Equipment/Services">Other Equipment/Services</option>
-                        </select>
-                    </div>
-                </div>
-                <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 18px; padding: 16px;">Get My Free Sample Report</button>
-                <input type="hidden" name="_subject" value="New Free Sample Report Request">
-                <input type="hidden" name="_cc" value="info@gaentechnologies.com">
-                <input type="hidden" name="_autoresponse" value="Thank you for requesting a free sample report! Our AI is analyzing the practice website right now. You'll receive your comprehensive dental sales intelligence report within 24 hours at this email address. The report will include opportunity scoring, ROI analysis, and specific talking points for your sales approach.">
-            </form>
-            <div id="successMessage" class="success-message">
-                <h4>✓ Request Received!</h4>
-                <p>Thank you! Your free sample report is being prepared. You'll receive it within 24 hours.</p>
             </div>
         </div>
     </div>
 
-    <footer>
-        <div class="container">
-            <p>&copy; 2025 Gaen Technologies. All rights reserved.</p>
-            <p>Dental Sales Intelligence Made Simple</p>
+    <!-- Market Reality Section -->
+    <div id="market" class="py-24 bg-white text-brand-dark relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in-section">
+                <h2 class="text-brand-slate font-bold tracking-wide uppercase text-sm mb-2">The Market Reality</h2>
+                <h3 class="text-4xl font-bold mb-6 text-brand-dark">Hard work without intelligence is just exhaustion.</h3>
+                <p class="max-w-3xl mx-auto text-lg text-gray-600">
+                    You are driving 500 miles a week, battling gatekeepers, and relying on cold calls. But the data shows a hard truth: 
+                    <strong class="text-brand-dark">60% of your territory visits are to practices with zero buying intent.</strong>
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Card 1 -->
+                <div class="p-8 rounded-2xl bg-gray-50 border border-gray-100 hover:shadow-xl transition-shadow duration-300 fade-in-section">
+                    <div class="w-14 h-14 bg-brand-dark rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-chart-line text-brand-light text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">The Boom</h4>
+                    <p class="text-gray-600 leading-relaxed">
+                        The U.S. dental equipment market is racing toward <strong>$7 billion</strong>, driven by the "Silver Tsunami" and massive demand for implants and cosmetic dentistry.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="p-8 rounded-2xl bg-brand-dark text-white shadow-2xl transform md:-translate-y-4 fade-in-section" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 bg-brand-accent rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-exclamation-triangle text-brand-dark text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">The Threat</h4>
+                    <p class="text-gray-300 leading-relaxed">
+                        DSOs are consolidating rapidly, growing to a projected <strong>39% of the market by 2026</strong>. Once a practice is acquired, your access to the decision-maker vanishes.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="p-8 rounded-2xl bg-gray-50 border border-gray-100 hover:shadow-xl transition-shadow duration-300 fade-in-section" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 bg-brand-dark rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-bullseye text-brand-light text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-3">The Opportunity</h4>
+                    <p class="text-gray-600 leading-relaxed">
+                        <strong>5 million implants</strong> annually. <strong>21.5% growth</strong> in 3D printing. The business is there—but only for the reps who know where to look.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- What We Do: X-Ray Vision -->
+    <div class="py-24 bg-brand-dark relative overflow-hidden">
+        <!-- Decorative Elements -->
+        <div class="absolute top-0 right-0 w-1/3 h-full bg-brand-slate/10 skew-x-12 pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
+                <div class="mb-12 lg:mb-0 fade-in-section">
+                    <h2 class="text-brand-accent font-bold tracking-wide uppercase text-sm mb-2">What We Do</h2>
+                    <h3 class="text-4xl md:text-5xl font-bold mb-6 text-white leading-tight">X-Ray Vision for Your Territory</h3>
+                    <p class="text-lg text-gray-300 mb-8">
+                        Akili OS is the first <strong>Territory Intelligence Platform</strong> built exclusively for independent dental sales reps. We don't sell "contact lists"; we sell <span class="text-brand-accent font-semibold">Buying Signals</span>.
+                    </p>
+                    <p class="text-gray-400 mb-8">
+                        We turn a chaotic list of zip codes into a ranked pipeline by answering the four questions that actually close deals.
+                    </p>
+                    <a href="#pricing" class="text-brand-accent font-bold hover:text-white transition-colors flex items-center gap-2 group">
+                        See the Pricing Packages <i class="fas fa-arrow-right transform group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+
+                <div class="space-y-6 fade-in-section" style="transition-delay: 200ms;">
+                    <!-- Question 1 -->
+                    <div class="glass-panel p-6 rounded-xl flex gap-4 hover:bg-white/5 transition-colors">
+                        <div class="flex-shrink-0 mt-1">
+                            <i class="fas fa-wrench text-brand-accent"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-white">Who is upgrading?</h4>
+                            <p class="text-sm text-gray-400 mt-1">We identify practices using 7-10 year old competitor equipment (aging Planmeca or Sirona) hitting their replacement window.</p>
+                        </div>
+                    </div>
+                    <!-- Question 2 -->
+                    <div class="glass-panel p-6 rounded-xl flex gap-4 hover:bg-white/5 transition-colors">
+                        <div class="flex-shrink-0 mt-1">
+                            <i class="fas fa-dollar-sign text-brand-accent"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-white">Who is leaking revenue?</h4>
+                            <p class="text-sm text-gray-400 mt-1">We spot GPs advertising "Same-Day Crowns" who don't have the equipment in-house—your perfect wedge.</p>
+                        </div>
+                    </div>
+                    <!-- Question 3 -->
+                    <div class="glass-panel p-6 rounded-xl flex gap-4 hover:bg-white/5 transition-colors">
+                        <div class="flex-shrink-0 mt-1">
+                            <i class="fas fa-users text-brand-accent"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-white">Who has the patients?</h4>
+                            <p class="text-sm text-gray-400 mt-1">Patient demographics to find "Baby Boomer zip codes" (55+ age, high income) driving high-ticket restorative spending.</p>
+                        </div>
+                    </div>
+                    <!-- Question 4 -->
+                    <div class="glass-panel p-6 rounded-xl flex gap-4 hover:bg-white/5 transition-colors">
+                        <div class="flex-shrink-0 mt-1">
+                            <i class="fas fa-lock text-brand-accent"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-white">Who is independent?</h4>
+                            <p class="text-sm text-gray-400 mt-1">We flag practices at risk of DSO acquisition so you can target independent owners before the window closes.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- How We Do It: Workflow -->
+    <div id="how-it-works" class="py-24 bg-[#111D29] text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in-section">
+                <h2 class="text-brand-accent font-bold tracking-wide uppercase text-sm mb-2">How We Do It</h2>
+                <h3 class="text-3xl md:text-4xl font-bold">The Akili Workflow</h3>
+                <p class="mt-4 text-gray-400">Intelligence delivered in 24 hours.</p>
+            </div>
+
+            <div class="relative">
+                <!-- Connecting Line (Desktop) -->
+                <div class="hidden md:block absolute top-1/2 left-0 w-full h-0.5 bg-gray-700 -translate-y-1/2 z-0"></div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
+                    <!-- Step 1 -->
+                    <div class="bg-brand-dark p-8 rounded-2xl border border-gray-700 text-center fade-in-section">
+                        <div class="w-16 h-16 mx-auto bg-brand-slate rounded-full flex items-center justify-center mb-6 text-2xl font-bold border-4 border-[#111D29]">1</div>
+                        <h4 class="text-xl font-bold mb-3">Define Your Hunting Ground</h4>
+                        <p class="text-sm text-gray-400">You select your zip codes. We cover the entire U.S., identifying targets among 177,000+ active practices.</p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="bg-brand-dark p-8 rounded-2xl border border-gray-700 text-center fade-in-section" style="transition-delay: 150ms;">
+                        <div class="w-16 h-16 mx-auto bg-brand-slate rounded-full flex items-center justify-center mb-6 text-2xl font-bold border-4 border-[#111D29]">2</div>
+                        <h4 class="text-xl font-bold mb-3">The Deep Dive Analysis</h4>
+                        <p class="text-sm text-gray-400">System scores on Technology Adoption, Competitor Vulnerability, and Service Mix.</p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="bg-brand-dark p-8 rounded-2xl border border-brand-accent text-center fade-in-section" style="transition-delay: 300ms;">
+                        <div class="w-16 h-16 mx-auto bg-brand-accent text-brand-dark rounded-full flex items-center justify-center mb-6 text-2xl font-bold border-4 border-[#111D29]">3</div>
+                        <h4 class="text-xl font-bold mb-3 text-brand-accent">Execute with Precision</h4>
+                        <p class="text-sm text-gray-400">Receive a "Professional Pack" of 50 pre-analyzed reports. Stop cold calling. Start closing.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- The Spices (Differentiation) -->
+    <div class="py-24 bg-white text-brand-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                <div class="fade-in-section">
+                    <h2 class="text-3xl font-bold mb-8">Why Akili OS is Different</h2>
+                    
+                    <div class="space-y-8">
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-12 h-12 bg-red-100 rounded-full flex items-center justify-center text-red-500">
+                                <i class="fas fa-ban"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold">We Killed the Subscription</h4>
+                                <p class="text-gray-600 mt-2">When you live on commission, a monthly bill is a liability. Pay-Per-Territory: Buy intelligence like gas—only when you need to fuel your journey.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-12 h-12 bg-green-100 rounded-full flex items-center justify-center text-green-600">
+                                <i class="fas fa-chart-pie"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold">The 100:1 ROI Math</h4>
+                                <p class="text-gray-600 mt-2">If this intelligence helps you close just <span class="font-bold underline">one</span> extra deal in 90 days, the system pays for itself. Close three, and you're at 300% ROI.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-brand-dark">
+                                <i class="fas fa-layer-group"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold">Built for the "Big Three"</h4>
+                                <p class="text-gray-600 mt-2">Specialized for Imaging ($4B market), Implants (5M/year), and Digital Dentistry.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative h-full min-h-[400px] bg-brand-dark rounded-3xl p-8 flex flex-col justify-center items-center text-center fade-in-section shadow-2xl">
+                    <div class="absolute inset-0 bg-subtle-glow rounded-3xl"></div>
+                    <i class="fas fa-quote-left text-brand-accent text-4xl mb-6 opacity-50"></i>
+                    <p class="text-2xl text-white font-light italic mb-6">"You are the CEO of your territory. Akili OS grants you the clarity to command it."</p>
+                    <div class="w-16 h-1 bg-brand-accent rounded-full"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pricing Section -->
+    <div id="pricing" class="py-24 bg-brand-dark relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 fade-in-section">
+                <h2 class="text-white text-4xl font-bold mb-4">Pricing Packages</h2>
+                <p class="text-xl text-gray-400">Aligning with your commission cycle, not our ARR goals.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Starter Pack -->
+                <div class="glass-panel p-8 rounded-2xl flex flex-col fade-in-section border-t-4 border-gray-500">
+                    <h3 class="text-xl font-bold text-white mb-2">Territory Starter Pack</h3>
+                    <div class="text-3xl font-bold text-white mb-6">$499</div>
+                    <p class="text-gray-400 text-sm mb-6 flex-grow">Best for new reps or testing a small cluster of zip codes.</p>
+                    <ul class="space-y-4 mb-8 text-gray-300 text-sm">
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-brand-slate"></i> The "Test Drive"</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-brand-slate"></i> 25 Practice Intelligence Reports</li>
+                    </ul>
+                    <a href="mailto:info@gaentechnologies.com" class="block w-full py-3 border border-white/20 text-white text-center rounded-lg hover:bg-white/10 transition-colors font-semibold">Contact Sales</a>
+                </div>
+
+                <!-- Professional Pack (Highlighted) -->
+                <div class="bg-white p-8 rounded-2xl flex flex-col relative transform scale-105 shadow-2xl shadow-brand-accent/20 fade-in-section border-t-4 border-brand-accent">
+                    <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-brand-accent text-brand-dark px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+                        Best Seller
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-dark mb-2">Professional Territory</h3>
+                    <div class="text-3xl font-bold text-brand-dark mb-6">$999</div>
+                    <p class="text-gray-600 text-sm mb-6 flex-grow">Best for established reps covering a standard metro territory.</p>
+                    <ul class="space-y-4 mb-8 text-gray-700 text-sm">
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-brand-accent"></i> The "Pipeline Builder"</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-brand-accent"></i> 50 Practice Intelligence Reports</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-brand-accent"></i> Quarterly Refresh Option</li>
+                    </ul>
+                    <a href="mailto:info@gaentechnologies.com" class="block w-full py-3 bg-brand-dark text-white text-center rounded-lg hover:bg-brand-slate transition-colors font-bold shadow-lg">Get Your Pack</a>
+                </div>
+
+                <!-- Pro Pack -->
+                <div class="glass-panel p-8 rounded-2xl flex flex-col fade-in-section border-t-4 border-brand-slate">
+                    <h3 class="text-xl font-bold text-white mb-2">Territory Pro Package</h3>
+                    <div class="text-3xl font-bold text-white mb-6">$1,999</div>
+                    <p class="text-gray-400 text-sm mb-6 flex-grow">For Territory Managers, Agencies, and Top 20% Performers.</p>
+                    <ul class="space-y-4 mb-8 text-gray-300 text-sm">
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-brand-accent"></i> 100 Practice Intelligence Reports</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-brand-accent"></i> Competitive Alerts</li>
+                        <li class="flex items-center gap-2"><i class="fas fa-check text-brand-accent"></i> Priority Research</li>
+                    </ul>
+                    <a href="mailto:info@gaentechnologies.com" class="block w-full py-3 border border-white/20 text-white text-center rounded-lg hover:bg-white/10 transition-colors font-semibold">Contact Sales</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-[#111D29] border-t border-white/5 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8">
+                <div class="text-center md:text-left">
+                    <div class="flex items-center gap-2 justify-center md:justify-start mb-4">
+                         <svg width="30" height="30" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M10 32L20 6L30 32" stroke="#F0A08C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M13 24H27" stroke="#F0A08C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M6 32C6 32 12 28 20 28C28 28 34 32 34 32" stroke="#40566C" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                        <span class="text-2xl font-bold text-white font-header">Akili OS</span>
+                    </div>
+                    <p class="text-gray-400 text-sm max-w-xs">
+                        Simplify Life. Territory intelligence for the modern dental sales rep.
+                    </p>
+                </div>
+                
+                <div class="text-center md:text-right">
+                    <p class="text-lg text-white mb-2">Don't let a competitor find your best prospects first.</p>
+                    <a href="mailto:info@gaentechnologies.com" class="text-brand-accent hover:text-white transition-colors font-bold">
+                        info@gaentechnologies.com
+                    </a>
+                </div>
+            </div>
+            <div class="mt-12 text-center text-xs text-gray-600">
+                &copy; 2025 Gaen Technologies. All rights reserved.
+            </div>
         </div>
     </footer>
 
+    <!-- Animation Script -->
     <script>
-        function toggleFAQ(element) {
-            element.classList.toggle('active');
-        }
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
 
-        // Smooth scrolling for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in-section').forEach(section => {
+                observer.observe(section);
             });
-        });
-
-        // Contact Form Modal Functions
-        function openContactForm() {
-            document.getElementById('contactModal').classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeContactForm() {
-            document.getElementById('contactModal').classList.remove('active');
-            document.body.style.overflow = 'auto';
-            document.getElementById('successMessage').classList.remove('active');
-            document.getElementById('modalContactForm').reset();
-        }
-
-        function closeModalOnOutsideClick(event) {
-            if (event.target.id === 'contactModal') {
-                closeContactForm();
-            }
-        }
-
-        // Handle form submission
-        function handleFormSubmit(event) {
-            event.preventDefault();
-            const form = event.target;
-            const formData = new FormData(form);
-
-            fetch(form.action, {
-                method: 'POST',
-                body: formData,
-                headers: {
-                    'Accept': 'application/json'
-                }
-            }).then(response => {
-                if (response.ok) {
-                    form.style.display = 'none';
-                    document.getElementById('successMessage').classList.add('active');
-                    setTimeout(() => {
-                        closeContactForm();
-                        form.style.display = 'block';
-                    }, 4000);
-                } else {
-                    alert('There was an issue submitting the form. Please try again or email us directly at info@gaentechnologies.com');
-                }
-            }).catch(error => {
-                alert('There was an issue submitting the form. Please try again or email us directly at info@gaentechnologies.com');
-            });
-        }
-
-        // Handle hero form submission
-        document.getElementById('heroContactForm').addEventListener('submit', function(event) {
-            event.preventDefault();
-            const form = event.target;
-            const formData = new FormData(form);
-
-            fetch(form.action, {
-                method: 'POST',
-                body: formData,
-                headers: {
-                    'Accept': 'application/json'
-                }
-            }).then(response => {
-                if (response.ok) {
-                    alert('✓ Request Received! Thank you! Your free sample report is being prepared. You\'ll receive it within 24 hours.');
-                    form.reset();
-                } else {
-                    alert('There was an issue submitting the form. Please try again or email us directly at info@gaentechnologies.com');
-                }
-            }).catch(error => {
-                alert('There was an issue submitting the form. Please try again or email us directly at info@gaentechnologies.com');
-            });
-        });
-
-        // Close modal with Escape key
-        document.addEventListener('keydown', function(event) {
-            if (event.key === 'Escape') {
-                closeContactForm();
-            }
         });
     </script>
 </body>
